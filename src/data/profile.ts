@@ -53,20 +53,27 @@ export const pipeline = [
   ['Report', 'A failure carries its log and screenshot.']
 ];
 
-/** Each skill names the work it was used in, so the filter can light it up */
-export const works = { all: 'Everything', six: '6amTech products', studio: 'AI QA Studio', web: 'Web suites', api: 'API and performance suites' };
-type Work = keyof typeof works;
-export const skills: { group: string; items: [string, Work[]][] }[] = [
-  { group: 'Automation', items: [['Playwright', ['six', 'studio']], ['Cypress', ['web']], ['Selenium', ['web']], ['Cucumber', ['web']]] },
-  { group: 'API and integration', items: [['REST', ['six', 'api']], ['Postman', ['api']], ['Newman', []], ['Swagger', []], ['REST Assured', ['api']]] },
-  { group: 'Performance', items: [['Apache JMeter', ['six']], ['Lighthouse', ['api']], ['Load and scalability testing', ['six']]] },
-  { group: 'AI and agentic testing', items: [['Claude skills for QA', []], ['Playwright MCP', ['studio']], ['Test case generation', ['studio']], ['Prompt engineering', ['studio']], ['Claude', []], ['ChatGPT', []], ['GitHub Copilot', []]] },
-  { group: 'Access and security', items: [['Role-based access', ['six']], ['Authentication and authorization checks', ['six', 'api']]] },
-  { group: 'Data', items: [['MySQL', []], ['SQL', []], ['Data validation and integrity', []]] },
-  { group: 'Test management', items: [['Test strategy', []], ['Regression suites', ['six']], ['UAT', ['six']], ['Defect reporting', ['six', 'studio']], ['Release testing', ['six']]] },
-  { group: 'Languages', items: [['JavaScript', ['web', 'api']], ['TypeScript', []], ['Python', ['studio']], ['Java', ['web', 'api']]] },
-  { group: 'Delivery', items: [['GitHub Actions', []], ['Jenkins', []], ['Docker', ['web']], ['Jira', []], ['Azure Boards', []], ['Agile/Scrum', []]] }
+/** The star map: each group is a constellation, joined in order. A star is [name, x, y, side of its label] on a 1200 x 790 map */
+type Side = 'right' | 'left' | 'above' | 'below';
+export const sky: { group: string; at: [number, number]; loop?: boolean; stars: [string, number, number, Side][] }[] = [
+  { group: 'Automation', at: [48, 30], loop: true, stars: [['Cypress', 90, 105, 'left'], ['Selenium', 235, 84, 'right'], ['Cucumber', 320, 155, 'left'], ['Playwright', 170, 212, 'below']] },
+  { group: 'API and integration', at: [470, 30], loop: true, stars: [['REST', 480, 118, 'above'], ['Postman', 600, 84, 'right'], ['Newman', 720, 158, 'right'], ['Swagger', 650, 222, 'right'], ['REST Assured', 520, 210, 'left']] },
+  { group: 'Performance', at: [880, 30], stars: [['Apache JMeter', 900, 105, 'right'], ['Lighthouse', 1070, 165, 'right'], ['Load and scalability testing', 930, 228, 'right']] },
+  { group: 'AI and agentic testing', at: [48, 282], loop: true, stars: [['Claude skills for QA', 115, 358, 'above'], ['Claude', 275, 340, 'right'], ['ChatGPT', 350, 398, 'right'], ['GitHub Copilot', 325, 465, 'right'], ['Prompt engineering', 265, 526, 'below'], ['Test case generation', 190, 478, 'left'], ['Playwright MCP', 130, 415, 'right']] },
+  { group: 'Access and security', at: [500, 282], stars: [['Role-based access', 520, 350, 'right'], ['Authentication and authorization checks', 570, 420, 'right']] },
+  { group: 'Data', at: [880, 282], stars: [['MySQL', 910, 350, 'below'], ['SQL', 1050, 335, 'right'], ['Data validation and integrity', 965, 425, 'right']] },
+  { group: 'Test management', at: [48, 582], loop: true, stars: [['Test strategy', 85, 656, 'above'], ['Regression suites', 240, 632, 'right'], ['UAT', 350, 690, 'right'], ['Defect reporting', 250, 742, 'below'], ['Release testing', 100, 708, 'right']] },
+  { group: 'Languages', at: [500, 502], loop: true, stars: [['JavaScript', 520, 570, 'left'], ['TypeScript', 680, 556, 'right'], ['Python', 720, 650, 'right'], ['Java', 565, 670, 'left']] },
+  { group: 'Delivery', at: [880, 502], loop: true, stars: [['GitHub Actions', 905, 578, 'above'], ['Jenkins', 1070, 585, 'right'], ['Docker', 1110, 655, 'right'], ['Jira', 1040, 725, 'right'], ['Azure Boards', 910, 718, 'below'], ['Agile/Scrum', 895, 645, 'right']] }
 ];
+
+/** The skills each piece of work used, in the order its line is drawn */
+export const works = {
+  '6amTech products': ['Playwright', 'REST', 'Apache JMeter', 'Load and scalability testing', 'Role-based access', 'Authentication and authorization checks', 'Regression suites', 'UAT', 'Defect reporting', 'Release testing'],
+  'AI QA Studio': ['Playwright', 'Playwright MCP', 'Test case generation', 'Prompt engineering', 'Defect reporting', 'Python'],
+  'Web suites': ['Cypress', 'Selenium', 'Cucumber', 'JavaScript', 'Java', 'Docker'],
+  'API and performance suites': ['Lighthouse', 'Postman', 'REST', 'REST Assured', 'Authentication and authorization checks', 'JavaScript', 'Java']
+};
 
 export const jobs = [
   { company: '6amTech', role: 'SQA Engineer, Grade 1', when: 'January 2026 to present', lead: 'I own QA from design review to release for 6amMart, 6Valley, DriveMond and Demandium.', points: ['Review Figma designs, requirements and workflows to catch gaps before development starts.', 'Run functional, integration, regression, API, usability and end-to-end testing on web and mobile.', 'Build and maintain Playwright scripts for critical regression scenarios.', 'Test load and performance with JMeter.', 'Validate multi-user, role-based and real-time workflows, and support UAT and release decisions.'] },

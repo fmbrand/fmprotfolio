@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { works } from '../src/data/profile';
 
 test.beforeEach(({ page }) => page.goto('./'));
 
@@ -35,13 +36,17 @@ test('AI QA Studio screens switch', async ({ page }) => {
   await expect.poll(() => image.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
 });
 
-test('the skill filter lights up the skills that were used', async ({ page }) => {
-  await page.locator('#skills').scrollIntoViewIfNeeded();
-  await expect(async () => {
-    await page.getByRole('button', { name: 'Web suites' }).click();
-    await expect(page.locator('.lit', { hasText: 'Cypress' })).toBeVisible({ timeout: 500 });
-  }).toPass();
-  await expect(page.locator('.lit', { hasText: 'JMeter' })).toHaveCount(0);
+test('choosing a piece of work lights up exactly the skills it used', async ({ page }) => {
+  await page.locator('.skills').scrollIntoViewIfNeeded();
+  for (const [work, used] of Object.entries(works)) {
+    const pick = page.locator('#skills').getByRole('button', { name: work });
+    await expect(async () => {
+      await pick.click();
+      await expect(pick).toHaveAttribute('aria-pressed', 'true', { timeout: 500 });
+    }).toPass();
+    const lit = await page.locator('.skills .lit').allTextContents();
+    expect(lit.sort()).toEqual([...used].sort());
+  }
 });
 
 test('the theme choice survives a reload', async ({ page }) => {
