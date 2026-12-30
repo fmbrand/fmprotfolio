@@ -12,6 +12,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # browsers come with the image; keep its version equal to @playwright/test in package.json
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --user 1001
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -20,7 +24,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm test
       - uses: actions/upload-artifact@v7
         if: failure()
