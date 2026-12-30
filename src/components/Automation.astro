@@ -1,0 +1,20 @@
+---
+import { Code } from 'astro:components';
+import Icon from './Icon.astro';
+import gate from '../../tests/gate.spec.ts?raw';
+import { github, pipeline } from '../data/profile';
+---
+<section id="automation" class="wrap">
+  <h2>Automation <span class="grad">engineering</span></h2>
+  <p class="lead">How a written requirement becomes a check that runs by itself.</p>
+  <ol class="pipeline">{pipeline.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}</ol>
+  <div class="panel proof">
+    <div>
+      <p class="tag">Real code, not a sample</p>
+      <h3>This page has to pass before it goes live</h3>
+      <p>Every change to this portfolio is tested in Chrome, Firefox, Safari's engine and a phone layout. If one check fails, nothing is published.</p>
+      <a class="btn" href={`${github}/fmprotfolio/tree/main/tests`}><Icon name="github" />See the tests</a>
+    </div>
+    <Code code={gate} lang="ts" themes={{ light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' }} defaultColor={false} />
+  </div>
+</section>

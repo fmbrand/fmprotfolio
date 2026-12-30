@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { email, github, linkedin } from '../data/profile';
+const ways = [
+  { icon: 'mail', name: 'Email', text: email, url: `mailto:${email}` },
+  { icon: 'phone', name: 'Phone', text: '+880 1752 717572', url: 'tel:+8801752717572' },
+  { icon: 'pin', name: 'Location', text: 'Dhaka, Bangladesh' },
+  { icon: 'linkedin', name: 'LinkedIn', text: 'faizul-islam-fahim', url: linkedin },
+  { icon: 'github', name: 'GitHub', text: 'fmbrand', url: github }
+] as const;
+---
+<section id="contact" class="wrap">
+  <h2>Got a release that <span class="grad">needs breaking?</span></h2>
+  <p class="lead">Tell me what you're shipping and what worries you about it.</p>
+  <div class="contact">
+    <ul class="ways">{ways.map(w => <li><span><small>{w.name}</small>{'url' in w ? <a href={w.url}>{w.text}</a> : <b>{w.text}</b>}</span><i class="orb"><Icon name={w.icon} /></i></li>)}</ul>
+    <svg class="scene wires" viewBox="0 0 160 500" preserveAspectRatio="none" aria-hidden="true">
+      {ways.map((_, i) => { const d = `M0 ${50 + i * 100}C90 ${50 + i * 100} 70 250 160 250`; return <><path d={d} vector-effect="non-scaling-stroke" /><path class="spark" d="M0 0h.01" vector-effect="non-scaling-stroke"><animateMotion dur="6s" begin={`-${i * 1.2}s`} repeatCount="indefinite" path={d} /></path></>; })}
+    </svg>
+    <form class="panel" id="mail">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Message<textarea name="message" rows="6" required></textarea></label>
+      <button class="btn main" type="submit"><Icon name="mail" />Open in email app</button>
+    </form>
+  </div>
+</section>

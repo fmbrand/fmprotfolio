@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import StudioScreens from './StudioScreens';
+import MartScene from './scenes/MartScene.astro';
+import ValleyScene from './scenes/ValleyScene.astro';
+import DriveScene from './scenes/DriveScene.astro';
+import DemandScene from './scenes/DemandScene.astro';
+import { github, repos } from '../data/profile';
+
+const products = [
+  { id: 'mart', Scene: MartScene, name: '6amMart', kind: 'Multi-vendor marketplace', url: 'https://6ammart.app/', lead: 'A multi-vendor marketplace for grocery, food, pharmacy, shops, parcels and car rental.', note: 'Behind 3,500+ marketplaces in 30+ countries, according to 6amTech.', hard: ['One order passes through the customer, store, delivery and admin sides, and every status has to agree.', 'Six business modules share zones, payments and promotions, so a change in one can break another.'] },
+  { id: 'valley', Scene: ValleyScene, name: '6Valley', kind: 'Multi-vendor eCommerce', url: 'https://6valley.app/', lead: 'A multi-vendor eCommerce platform with customer, vendor and delivery apps, a web storefront and a built-in POS.', hard: ['One checkout can hold products from several vendors, and each vendor needs the right order.', 'Stock sold in a shop through the POS has to match what shoppers see online.'] },
+  { id: 'drive', Scene: DriveScene, name: 'DriveMond', kind: 'Ride sharing and parcels', url: 'https://drivemond.app/', lead: 'Ride sharing and parcel delivery, with customer and driver apps, driver bidding and an admin panel.', hard: ['The customer, the driver and the admin all have to see the same trip, at the same moment.', 'Drivers bid on rides, so the price that was accepted has to survive all the way to payment.'] },
+  { id: 'demand', Scene: DemandScene, name: 'Demandium', kind: 'On-demand services', url: 'https://demandium.app/', lead: 'On-demand home services, with separate apps for customers, providers and servicemen.', hard: ['A custom request goes out for provider bids, then to a serviceman, and each role should see only its own part.', 'Zones, discounts, commissions and cash after service all change the final amount.'] }
+];
+---
+<section id="projects" class="wrap">
+  <h2>Featured <span class="grad">projects</span></h2>
+  <p class="lead">Four platforms I test at 6amTech, and the tools I build myself. On all four products I cover Figma review, functional, API, regression and performance testing, Playwright automation, UAT and release validation.</p>
+
+  {products.map(({ id, Scene, ...p }) => (
+    <article class={`product ${id}`}>
+      <div>
+        <p class="tag">{p.kind}</p>
+        <h3>{p.name}</h3>
+        <p class="lead">{p.lead}</p>
+        <h4>What makes it hard to test</h4>
+        <ul class="ticks">{p.hard.map(t => <li>{t}</li>)}</ul>
+        {p.note && <p class="note">{p.note}</p>}
+        <a class="btn" href={p.url}>See {p.name}<Icon name="arrow" /></a>
+      </div>
+      <div class="panel view"><Scene /></div>
+    </article>
+  ))}
+
+  <article class="studio">
+    <div class="two">
+      <div>
+        <p class="tag">Built by me</p>
+        <h3>AI QA Studio</h3>
+      </div>
+      <div>
+        <p>It turns requirements into gaps, test cases, bug reports and Playwright runs. AI does the drafting, every result must quote its source, and a person approves it.</p>
+        <p class="note">Next.js, FastAPI, PostgreSQL with pgvector, Playwright, MCP</p>
+        <a class="btn main" href={`${github}/AI_QA_Studio_All_In_one`}><Icon name="github" />View it on GitHub</a>
+      </div>
+    </div>
+    <StudioScreens client:visible />
+    <p class="note">Screens show demo data.</p>
+  </article>
+
+  <h3 class="sub">More of my work</h3>
+  <ul class="cards">{repos.map(r => <li><a class="panel" href={r.url}><h4>{r.name}<Icon name="arrow" /></h4><p>{r.text}</p><span>{r.stack}</span></a></li>)}</ul>
+</section>

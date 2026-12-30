@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import AgentRuns from './AgentRuns';
+const rules = [
+  ['shield', 'Limits first', "Read-only by default. Anything that deletes, pays or cancels is listed, not run, unless it's a test environment."],
+  ['proof', "Evidence or it didn't happen", 'A finding needs a response, a log, a screenshot or a quote from the requirement.'],
+  ['person', 'A person decides', 'The agent covers the ground. I judge what is a real bug and what ships.']
+] as const;
+---
+<section id="ai" class="wrap">
+  <h2>Agentic <span class="grad">AI testing</span></h2>
+  <p class="lead">A prompt gives you an answer once. A testing skill gives an agent the scope, the steps and the limits, so it tests the same careful way every time. Choose one to see how it works.</p>
+  <AgentRuns client:visible />
+  <ul class="rules">{rules.map(([icon, name, text]) => <li><span class="orb"><Icon name={icon} /></span><h3>{name}</h3><p>{text}</p></li>)}</ul>
+</section>

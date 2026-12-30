@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+import { papers } from '../data/profile';
+---
+<section id="research" class="wrap">
+  <h2>Research and <span class="grad">education</span></h2>
+  <ul class="papers">{papers.map(p => <li><h3>{p.url ? <a href={p.url}>{p.name}<Icon name="arrow" /></a> : p.name}</h3><span>{p.where}</span></li>)}</ul>
+</section>

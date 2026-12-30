@@ -1,0 +1,22 @@
+---
+import { jobs } from '../data/profile';
+---
+<section id="experience" class="wrap">
+  <h2>Professional <span class="grad">experience</span></h2>
+  <p class="lead">From junior tester to owning QA for four products.</p>
+  <div class="climb">
+    <svg class="scene" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="climb"><stop offset="0" stop-color="var(--mint)" /><stop offset="1" stop-color="var(--sun)" /></linearGradient></defs>
+      <path d="M8 180C210 180 210 100 420 100S630 20 832 20C980 20 1080 14 1200 2" fill="none" stroke="url(#climb)" stroke-width="3" vector-effect="non-scaling-stroke" />
+    </svg>
+    {jobs.map(j => (
+      <article class="job">
+        <h3>{j.role}</h3>
+        <p class="at">{j.company}</p>
+        <p class="note">{j.when}</p>
+        <p>{j.lead}</p>
+        <ul class="ticks">{j.points.map(p => <li>{p}</li>)}</ul>
+      </article>
+    ))}
+  </div>
+</section>

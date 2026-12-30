@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+const links = { about: 'About', ai: 'AI testing', projects: 'Projects', automation: 'Automation', skills: 'Skills', experience: 'Experience', research: 'Research', contact: 'Contact' };
+---
+<header class="top">
+  <a class="name" href="#main"><img src="images/favicon.svg" alt="" width="28" height="28">Faizul Islam Fahim</a>
+  <nav id="nav" aria-label="Sections">
+    {Object.entries(links).map(([id, text]) => <a href={`#${id}`}>{text}</a>)}
+  </nav>
+  <div class="tools">
+    <button type="button" id="motion" aria-label="Pause motion"><span class="if-moving"><Icon name="pause" /></span><span class="if-still"><Icon name="play" /></span></button>
+    <button type="button" id="theme" aria-label="Use light theme"><Icon name="theme" /></button>
+    <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><Icon name="menu" /></button>
+  </div>
+</header>

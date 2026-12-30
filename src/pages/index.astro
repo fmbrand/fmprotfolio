@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import Symbols from '../components/Symbols.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Ai from '../components/Ai.astro';
+import Projects from '../components/Projects.astro';
+import Automation from '../components/Automation.astro';
+import Skills from '../components/Skills.astro';
+import Experience from '../components/Experience.astro';
+import Research from '../components/Research.astro';
+import Contact from '../components/Contact.astro';
+
+const url = 'https://fmbrand.github.io/fmprotfolio/', title = 'Faizul Islam Fahim | SQA Engineer';
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="SQA Engineer at 6amTech in Dhaka, testing 6amMart, 6Valley, DriveMond and Demandium. 3.5+ years in manual and automation testing with Playwright, Cypress, Postman, JMeter and agentic AI testing.">
+  <link rel="canonical" href={url}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={url}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content="I break software so your users don't have to. Manual and automation testing across web, mobile and API.">
+  <meta property="og:image" content={`${url}images/faizul-islam-fahim.jpg`}>
+  <meta name="theme-color" content="#040a08">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script is:inline>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch {}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Symbols />
+  <Header />
+  <main id="main">
+    <Hero />
+    <About />
+    <Ai />
+    <Projects />
+    <Automation />
+    <Skills />
+    <Experience />
+    <Research />
+    <Contact />
+  </main>
+  <footer class="wrap">Faizul Islam Fahim, SQA Engineer in Dhaka, Bangladesh</footer>
+  <div class="aim" id="aim" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="20"/><path d="M32 4v12M32 48v12M4 32h12M48 32h12"/></svg></div>
+  <div class="dot" id="dot" aria-hidden="true"></div>
+  <script>
+    import '../scripts/page';
+    import '../scripts/bugs';
+    import '../scripts/cursor';
+  </script>
+</body>
+</html>
