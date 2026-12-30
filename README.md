@@ -1,39 +1,14 @@
-# 💼 My Portfolio Website
+# Faizul Islam Fahim, SQA Engineer
 
-Welcome to my personal portfolio website! This project is built using **HTML**, **CSS**, and **JavaScript**. It showcases my skills, projects, and contact information in a responsive and modern layout.
+My portfolio: **https://fmbrand.github.io/fmprotfolio/**
 
-## 🔗 Live Demo
+One static page in plain HTML and CSS, with no build step. Open `index.html` to view it locally.
 
-[View Website](https://yourusername.github.io/your-repo-name)
+| Path | What it is |
+| --- | --- |
+| `index.html` | All content |
+| `css/style.css` | All styling, light and dark |
+| `images/` | Photo, project screenshot and icon |
+| `docs/CVResume/` | The CV behind the download button |
 
-## 🚀 Features
-
-- Fully responsive design
-- Modern user interface
-- Smooth scroll and animation
-- Project showcase section
-- Contact form (HTML-based)
-
-## 🛠️ Built With
-
-- HTML5
-- CSS3
-- JavaScript (ES6)
-
-## 📂 Folder Structure
-
-
-
-## ✍️ Author
-
-- **Faizul Islam Fahim**  
-[GitHub](https://github.com/fmbrand) | [LinkedIn](https://linkedin.com/in/faizulislamfahim)
-
-## 📧 Contact
-
-If you want to get in touch, feel free to reach out via [faizulislam837@gmail.com](mailto:faizulislam837@gmail.com)
-
-## 📜 License
-
-This project is open-source and available under the [MIT License](LICENSE).
-
+Contact: [faizulislam837@gmail.com](mailto:faizulislam837@gmail.com) · [LinkedIn](https://www.linkedin.com/in/faizul-islam-fahim/)
